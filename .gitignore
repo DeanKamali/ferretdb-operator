@@ -1,0 +1,57 @@
+# Binaries
+bin/
+*.exe
+*.dylib
+*.test
+
+# Output
+output/
+
+# Dependency directories
+vendor/
+
+# Go workspace file
+go.work
+go.work.sum
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.vscode
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.tar.gz
+
+# Test coverage
+coverage.out
+coverage.html
+*.cover
+
+# Kubernetes
+*.kubeconfig
+kubeconfig
+
+# Local environment
+.env
+.env.local
+.env.*
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+
+# Container engine
+docker-compose*.yml
+
+# IDE specific
+*.iml

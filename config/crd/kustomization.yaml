@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- bases/ferretdb.io_ferretdbs.yaml
+
+commonLabels:
+  app.kubernetes.io/name: ferretdb-operator
+  app.kubernetes.io/instance: ferretdb-crd
+  app.kubernetes.io/component: crd
+  app.kubernetes.io/created-by: ferretdb-operator

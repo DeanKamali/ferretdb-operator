@@ -1,0 +1,49 @@
+# Binaries
+bin/
+*.exe
+*.dylib
+*.test
+
+# Output
+output/
+
+# Dependency directories
+vendor/
+
+# Go workspace file
+go.work
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.tar.gz
+
+# Test coverage
+coverage.out
+coverage.html
+
+# Documentation
+docs/
+*.md
+!README.md
+!LICENSE
+
+# Kubernetes
+*.kubeconfig
+kubeconfig
+
+# Local environment
+.env
+.env.local
+
+# Logs
+*.log

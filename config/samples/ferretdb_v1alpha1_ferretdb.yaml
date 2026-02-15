@@ -1,0 +1,85 @@
+apiVersion: ferretdb.io/v1alpha1
+kind: FerretDB
+metadata:
+  name: ferretdb-sample
+  namespace: default
+spec:
+  # FerretDB image
+  image: ghcr.io/ferretdb/ferretdb:latest
+  
+  # Number of replicas
+  replicas: 1
+  
+  # PostgreSQL backend configuration
+  postgresql:
+    # PostgreSQL connection URL
+    # Format: postgres://user:password@host:port/database
+    url: postgres://ferretdb:password@postgres.default.svc.cluster.local:5432/ferretdb
+    
+    # Optional: Secret containing the PostgreSQL password
+    # secretRef: postgres-secret
+    
+    # Optional: TLS configuration for PostgreSQL
+    # tlsConfig:
+    #   enabled: false
+    #   secretRef: postgres-tls-secret
+  
+  # MongoDB protocol port (default: 27017)
+  port: 27017
+  
+  # Debug/metrics HTTP port (default: 8088)
+  debugPort: 8088
+  
+  # Backend handler: pg or sqlite (default: pg)
+  handler: pg
+  
+  # TLS configuration (optional)
+  # tlsCertPath: /etc/ferretdb/tls/tls.crt
+  # tlsKeyPath: /etc/ferretdb/tls/tls.key
+  # tlsCAPath: /etc/ferretdb/tls/ca.crt
+  
+  # Enable/disable authentication (default: true)
+  auth: true
+  
+  # Log level: debug, info, warn, error (default: info)
+  logLevel: info
+  
+  # Telemetry: true, false, undecided (default: undecided)
+  telemetry: "false"
+  
+  # Additional environment variables (optional)
+  # envVars:
+  #   - name: CUSTOM_ENV
+  #     value: custom-value
+  
+  # Resource limits (optional)
+  # resources:
+  #   limits:
+  #     cpu: "1"
+  #     memory: "1Gi"
+  #   requests:
+  #     cpu: "100m"
+  #     memory: "256Mi"
+  
+  # Pod annotations (optional)
+  # podAnnotations:
+  #   prometheus.io/scrape: "true"
+  #   prometheus.io/port: "8088"
+  
+  # Node selector (optional)
+  # nodeSelector:
+  #   kubernetes.io/os: linux
+  
+  # Tolerations (optional)
+  # tolerations:
+  #   - key: "node.kubernetes.io/not-ready"
+  #     operator: "Exists"
+  #     effect: "NoExecute"
+  #     tolerationSeconds: 300
+  
+  # Service type: ClusterIP, LoadBalancer, NodePort (default: ClusterIP)
+  serviceType: ClusterIP
+  
+  # Image pull secrets (optional)
+  # imagePullSecrets:
+  #   - name: regcred
